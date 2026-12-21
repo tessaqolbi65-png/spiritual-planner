@@ -1,0 +1,1016 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Spiritual Planner &amp; Ibadah Tracker</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Amiri:wght@400;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #7c5dfa;
+      --text: #2a2438;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: linear-gradient(160deg, #f6f4ff 0%, #fff7fb 55%, #f3f9ff 100%);
+      color: var(--text);
+      min-height: 100vh;
+    }
+    .font-arab { font-family: 'Amiri', serif; line-height: 2.15; }
+    .glass-card {
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(124, 93, 250, 0.12);
+      box-shadow: 0 8px 24px rgba(124, 93, 250, 0.06);
+    }
+    .nav-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      box-shadow: 0 6px 14px rgba(124, 93, 250, 0.28);
+    }
+    .check-pill input:checked + span {
+      background: #7c5dfa;
+      border-color: #7c5dfa;
+      color: white;
+    }
+  </style>
+</head>
+<body class="pb-24 md:pb-8">
+  <div class="max-w-6xl mx-auto px-4 pt-4 md:pt-6 flex flex-col md:flex-row gap-5">
+    <!-- Sidebar Desktop -->
+    <aside class="hidden md:flex md:flex-col md:w-64 shrink-0 glass-card rounded-3xl p-5 h-fit sticky top-6">
+      <div class="flex items-center gap-3 mb-5">
+        <div class="w-11 h-11 rounded-2xl bg-violet-100 text-violet-600 flex items-center justify-center text-xl font-bold">✦</div>
+        <div>
+          <h1 class="font-extrabold text-base leading-tight text-violet-950">Spiritual Planner</h1>
+          <p id="sidebarUser" class="text-xs text-slate-500 truncate">Sahabat Ibadah</p>
+        </div>
+      </div>
+
+      <nav class="space-y-1.5 flex-1">
+        <button onclick="switchTab('ibadah')" data-tab="ibadah" class="nav-btn active w-full flex items-center gap-3 px-4 py-3 rounded-2xl text-sm font-semibold text-slate-600 hover:bg-violet-50 transition">
+          <span>🕌</span><span>Ibadah</span>
+        </button>
+        <button onclick="switchTab('library')" data-tab="library" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-2xl text-sm font-semibold text-slate-600 hover:bg-violet-50 transition">
+          <span>📚</span><span>Library</span>
+        </button>
+        <button onclick="switchTab('quran')" data-tab="quran" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-2xl text-sm font-semibold text-slate-600 hover:bg-violet-50 transition">
+          <span>📜</span><span>Qur'an</span>
+        </button>
+        <button onclick="switchTab('doa')" data-tab="doa" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-2xl text-sm font-semibold text-slate-600 hover:bg-violet-50 transition">
+          <span>🤲</span><span>Doa</span>
+        </button>
+        <button onclick="switchTab('syukur')" data-tab="syukur" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-2xl text-sm font-semibold text-slate-600 hover:bg-violet-50 transition">
+          <span>🌸</span><span>Syukur</span>
+        </button>
+        <button onclick="switchTab('panduan')" data-tab="panduan" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-2xl text-sm font-semibold text-slate-600 hover:bg-violet-50 transition">
+          <span>📖</span><span>Panduan</span>
+        </button>
+        <button onclick="switchTab('rekap')" data-tab="rekap" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-2xl text-sm font-semibold text-slate-600 hover:bg-violet-50 transition">
+          <span>📊</span><span>Rekap &amp; Profil</span>
+        </button>
+      </nav>
+
+      <div class="mt-6 pt-4 border-t border-violet-100">
+        <button onclick="switchTab('rekap')" class="w-full py-2.5 px-3 rounded-xl bg-violet-50 hover:bg-violet-100 text-violet-700 text-xs font-bold transition">
+          💾 Backup / Restore Data
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 min-w-0">
+      <!-- Mobile Header -->
+      <header class="md:hidden glass-card rounded-2xl p-4 mb-4 flex items-center justify-between">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div class="w-9 h-9 rounded-xl bg-violet-100 text-violet-600 flex items-center justify-center font-bold shrink-0">✦</div>
+          <div class="min-w-0">
+            <h1 class="font-extrabold text-sm leading-tight text-violet-950">Spiritual Planner</h1>
+            <p id="mobileUser" class="text-[11px] text-slate-500 truncate">Sahabat Ibadah</p>
+          </div>
+        </div>
+        <button onclick="switchTab('rekap')" class="text-xs font-bold px-3 py-1.5 rounded-xl bg-violet-50 text-violet-700 shrink-0">
+          Profil / Backup
+        </button>
+      </header>
+
+      <!-- TAB: IBADAH -->
+      <section id="tab-ibadah" class="tab-panel space-y-4">
+        <div class="glass-card rounded-3xl p-5 md:p-6">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+            <div>
+              <p class="text-xs font-semibold text-violet-500 uppercase tracking-wider">Assalamu'alaikum</p>
+              <h2 id="greetingTitle" class="text-xl md:text-2xl font-extrabold text-violet-950">Siap beribadah hari ini?</h2>
+            </div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <input id="datePicker" type="date" onchange="loadDayData()" class="px-3 py-2 rounded-xl border border-violet-200 bg-white text-sm font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-violet-300" />
+              <label class="inline-flex items-center gap-2 px-3 py-2 rounded-xl bg-rose-50 border border-rose-200 cursor-pointer select-none">
+                <input id="udzurToggle" type="checkbox" onchange="toggleUdzur()" class="accent-rose-500 w-4 h-4" />
+                <span class="text-xs font-bold text-rose-700">Udzur (U)</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-3 gap-3 mb-4">
+            <div class="rounded-2xl bg-violet-50 p-3 text-center">
+              <div id="statWajib" class="text-lg md:text-xl font-extrabold text-violet-700">0/5</div>
+              <div class="text-[11px] font-semibold text-slate-500">Shalat Wajib</div>
+            </div>
+            <div class="rounded-2xl bg-amber-50 p-3 text-center">
+              <div id="statSunnah" class="text-lg md:text-xl font-extrabold text-amber-600">0/12</div>
+              <div class="text-[11px] font-semibold text-slate-500">Amalan Sunnah</div>
+            </div>
+            <div class="rounded-2xl bg-emerald-50 p-3 text-center">
+              <div id="statPercent" class="text-lg md:text-xl font-extrabold text-emerald-600">0%</div>
+              <div class="text-[11px] font-semibold text-slate-500">Progres Hari Ini</div>
+            </div>
+          </div>
+
+          <div>
+            <div class="flex justify-between text-xs font-semibold text-slate-500 mb-1.5">
+              <span>Progres harian</span>
+              <span id="progressLabel">0 amalan selesai</span>
+            </div>
+            <div class="w-full h-3 bg-violet-100 rounded-full overflow-hidden">
+              <div id="progressBar" class="h-full bg-gradient-to-r from-violet-500 to-fuchsia-400 rounded-full transition-all duration-300" style="width: 0%"></div>
+            </div>
+            <p id="udzurNote" class="hidden mt-2 text-xs text-rose-600 font-medium">
+              Mode Udzur (U) aktif: Shalat wajib &amp; sunnah shalat dikecualikan dari target, fokus ke dzikir, hitungan &amp; doa.
+            </p>
+          </div>
+        </div>
+
+        <div id="ibadahGroups" class="grid md:grid-cols-2 gap-4"></div>
+      </section>
+
+      <!-- TAB: LIBRARY -->
+      <section id="tab-library" class="tab-panel hidden space-y-4">
+        <div class="glass-card rounded-3xl p-5 md:p-6">
+          <h2 class="text-xl font-extrabold text-violet-950 mb-1">Library Amalan &amp; Rujukan</h2>
+          <p class="text-sm text-slate-500 mb-4">Doa, zikir, wirid, panduan, dan shortcut ke Al-Qur'an 30 Juz.</p>
+          <div id="libraryGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+        </div>
+      </section>
+
+      <!-- TAB: QURAN -->
+      <section id="tab-quran" class="tab-panel hidden space-y-4">
+        <div class="glass-card rounded-3xl p-5 md:p-6 space-y-5">
+          <div>
+            <h2 class="text-xl font-extrabold text-violet-950 mb-1">Al-Qur'an &amp; Tilawah</h2>
+            <p class="text-sm text-slate-500">Baca 114 surah lengkap (butuh koneksi internet), tandai khatam 30 juz, dan catat progres harian.</p>
+          </div>
+
+          <!-- Reader Surah -->
+          <div class="rounded-3xl bg-white border border-violet-100 p-4 md:p-5 space-y-3">
+            <div class="flex flex-col sm:flex-row gap-2">
+              <input id="surahSearch" type="text" oninput="filterSurahList()" placeholder="Cari surah (mis: Al-Kahf, Yasin, Ar-Rahman)..." class="flex-1 px-4 py-2.5 rounded-2xl border border-violet-200 text-sm focus:outline-none focus:ring-2 focus:ring-violet-300" />
+              <select id="surahSelect" onchange="loadSurah(this.value)" class="px-4 py-2.5 rounded-2xl border border-violet-200 bg-white text-sm font-semibold text-slate-700">
+                <option value="">Memuat 114 surah...</option>
+              </select>
+            </div>
+            <div id="surahReader" class="rounded-2xl bg-violet-50/50 border border-violet-100 p-4 max-h-[420px] overflow-y-auto space-y-4">
+              <p class="text-sm text-slate-500">Pilih surah di atas untuk mulai membaca ayat &amp; terjemahan Indonesia.</p>
+            </div>
+          </div>
+
+          <!-- Tracker 30 Juz -->
+          <div class="rounded-3xl bg-violet-50/70 border border-violet-100 p-4 md:p-5">
+            <div class="flex items-center justify-between mb-3">
+              <div>
+                <h3 class="font-extrabold text-violet-950 text-sm">Tracker Khatam 30 Juz</h3>
+                <p class="text-xs text-slate-500">Tap juz yang sudah selesai dibaca.</p>
+              </div>
+              <span id="juzBadge" class="px-3 py-1 rounded-xl bg-violet-600 text-white text-xs font-extrabold">0/30 Juz</span>
+            </div>
+            <div id="juzGrid" class="grid grid-cols-6 sm:grid-cols-10 gap-2"></div>
+          </div>
+
+          <!-- Catatan Tilawah -->
+          <div>
+            <h3 class="font-extrabold text-violet-950 text-sm mb-2">Log Tilawah Terakhir</h3>
+            <div class="grid sm:grid-cols-3 gap-2.5 mb-3">
+              <input id="quranSurah" type="text" placeholder="Nama Surah (mis: Al-Waqiah)" class="px-4 py-2.5 rounded-2xl border border-violet-200 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-violet-300" />
+              <input id="quranAyat" type="text" placeholder="Ayat / Halaman" class="px-4 py-2.5 rounded-2xl border border-violet-200 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-violet-300" />
+              <button onclick="addQuranLog()" class="px-5 py-2.5 rounded-2xl bg-violet-600 hover:bg-violet-700 text-white text-sm font-bold transition">Catat Tilawah</button>
+            </div>
+            <div id="quranList" class="space-y-2.5"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB: DOA -->
+      <section id="tab-doa" class="tab-panel hidden space-y-4">
+        <div class="glass-card rounded-3xl p-5 md:p-6">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+            <div>
+              <h2 class="text-xl font-extrabold text-violet-950 mb-1">Kumpulan Doa &amp; Dzikir</h2>
+              <p class="text-sm text-slate-500">Lengkap Arab, Latin, dan artinya. Klik tombol salin untuk menyalin.</p>
+            </div>
+            <input id="doaSearch" type="text" oninput="renderDoa()" placeholder="Cari doa..." class="px-4 py-2 rounded-2xl border border-violet-200 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-violet-300" />
+          </div>
+          <div class="space-y-3" id="doaList"></div>
+        </div>
+      </section>
+
+      <!-- TAB: SYUKUR -->
+      <section id="tab-syukur" class="tab-panel hidden space-y-4">
+        <div class="glass-card rounded-3xl p-5 md:p-6">
+          <h2 class="text-xl font-extrabold text-violet-950 mb-1">Jurnal Syukur</h2>
+          <p class="text-sm text-slate-500 mb-4">Tulis hal kecil yang kamu syukuri hari ini.</p>
+          <div class="flex flex-col sm:flex-row gap-2 mb-4">
+            <input id="syukurInput" type="text" placeholder="Contoh: Alhamdulillah hari ini kerjaan lancar..." class="flex-1 px-4 py-3 rounded-2xl border border-violet-200 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-violet-300" />
+            <button onclick="addSyukur()" class="px-5 py-3 rounded-2xl bg-violet-600 hover:bg-violet-700 text-white text-sm font-bold transition">Simpan</button>
+          </div>
+          <div id="syukurList" class="space-y-2.5"></div>
+        </div>
+      </section>
+
+      <!-- TAB: PANDUAN -->
+      <section id="tab-panduan" class="tab-panel hidden space-y-4">
+        <div class="glass-card rounded-3xl p-5 md:p-6">
+          <h2 class="text-xl font-extrabold text-violet-950 mb-1">Panduan Shalat &amp; Amalan</h2>
+          <p class="text-sm text-slate-500 mb-4">Ringkasan praktis biar nggak bingung mulai dari mana.</p>
+          <div class="space-y-3" id="panduanList"></div>
+        </div>
+      </section>
+
+      <!-- TAB: REKAP & PROFIL -->
+      <section id="tab-rekap" class="tab-panel hidden space-y-4">
+        <div class="glass-card rounded-3xl p-5 md:p-6">
+          <h2 class="text-xl font-extrabold text-violet-950 mb-1">Profil Pengguna (Perangkat Ini)</h2>
+          <p class="text-sm text-slate-500 mb-3">Setiap pembeli punya isian sendiri di browser perangkatnya. Kalau pindah HP, gunakan Backup/Restore JSON di bawah.</p>
+          <div class="flex flex-col sm:flex-row gap-2">
+            <input id="profileNameInput" type="text" placeholder="Nama / sapaan kamu..." class="flex-1 px-4 py-2.5 rounded-2xl border border-violet-200 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-violet-300" />
+            <button onclick="saveProfileName()" class="px-5 py-2.5 rounded-2xl bg-violet-600 hover:bg-violet-700 text-white text-sm font-bold transition">Simpan Nama</button>
+          </div>
+        </div>
+
+        <div class="glass-card rounded-3xl p-5 md:p-6">
+          <h3 class="text-lg font-extrabold text-violet-950 mb-1">Rekap &amp; Konsistensi (7 Hari)</h3>
+          <div id="rekapList" class="space-y-2.5 mt-3"></div>
+        </div>
+
+        <div class="glass-card rounded-3xl p-5 md:p-6">
+          <h3 class="text-lg font-extrabold text-violet-950 mb-1">Backup &amp; Restore Data</h3>
+          <p class="text-sm text-slate-500 mb-4">Termasuk nama profil, checklist, counter, syukur, tilawah, dan tracker 30 juz.</p>
+          <div class="flex flex-wrap gap-2.5">
+            <button onclick="exportBackup()" class="px-4 py-2.5 rounded-xl bg-violet-600 hover:bg-violet-700 text-white text-sm font-bold transition">
+              ⬇️ Export Backup (.json)
+            </button>
+            <label class="px-4 py-2.5 rounded-xl bg-violet-50 hover:bg-violet-100 text-violet-700 text-sm font-bold cursor-pointer transition">
+              ⬆️ Import Backup (.json)
+              <input id="importFile" type="file" accept=".json" onchange="importBackup(event)" class="hidden" />
+            </label>
+            <button onclick="confirmReset()" class="px-4 py-2.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 text-sm font-bold transition">
+              🗑️ Reset Data
+            </button>
+          </div>
+          <p id="backupMsg" class="mt-3 text-xs font-semibold text-emerald-600 hidden"></p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Mobile Bottom Nav -->
+  <nav class="md:hidden fixed bottom-3 left-3 right-3 glass-card rounded-2xl p-1 flex items-center justify-between gap-0.5 z-40">
+    <button onclick="switchTab('ibadah')" data-tab="ibadah" class="nav-btn active flex-1 py-2 rounded-xl text-[9px] font-bold text-slate-600 flex flex-col items-center gap-0.5"><span>🕌</span><span>Ibadah</span></button>
+    <button onclick="switchTab('quran')" data-tab="quran" class="nav-btn flex-1 py-2 rounded-xl text-[9px] font-bold text-slate-600 flex flex-col items-center gap-0.5"><span>📜</span><span>Qur'an</span></button>
+    <button onclick="switchTab('doa')" data-tab="doa" class="nav-btn flex-1 py-2 rounded-xl text-[9px] font-bold text-slate-600 flex flex-col items-center gap-0.5"><span>🤲</span><span>Doa</span></button>
+    <button onclick="switchTab('syukur')" data-tab="syukur" class="nav-btn flex-1 py-2 rounded-xl text-[9px] font-bold text-slate-600 flex flex-col items-center gap-0.5"><span>🌸</span><span>Syukur</span></button>
+    <button onclick="switchTab('library')" data-tab="library" class="nav-btn flex-1 py-2 rounded-xl text-[9px] font-bold text-slate-600 flex flex-col items-center gap-0.5"><span>📚</span><span>Library</span></button>
+    <button onclick="switchTab('rekap')" data-tab="rekap" class="nav-btn flex-1 py-2 rounded-xl text-[9px] font-bold text-slate-600 flex flex-col items-center gap-0.5"><span>📊</span><span>Rekap</span></button>
+  </nav>
+
+  <!-- Baca Modal -->
+  <div id="bacaModal" class="hidden fixed inset-0 bg-slate-900/45 z-50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl p-6 max-w-lg w-full shadow-xl max-h-[85vh] overflow-y-auto">
+      <div class="flex items-start justify-between gap-3 mb-3">
+        <h4 id="bacaTitle" class="font-extrabold text-lg text-violet-950">Bacaan</h4>
+        <button onclick="closeBaca()" class="px-3 py-1 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold">Tutup</button>
+      </div>
+      <p id="bacaArab" class="font-arab text-right text-2xl text-slate-900 mb-3"></p>
+      <p id="bacaLatin" class="text-sm font-semibold text-violet-700 italic mb-2"></p>
+      <p id="bacaArti" class="text-sm text-slate-600 leading-relaxed"></p>
+    </div>
+  </div>
+
+  <!-- Kira Modal -->
+  <div id="kiraModal" class="hidden fixed inset-0 bg-slate-900/45 z-50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl p-6 max-w-sm w-full shadow-xl text-center">
+      <div class="flex items-center justify-between mb-2">
+        <span class="text-xs font-bold text-violet-600 uppercase">Counter Target</span>
+        <button onclick="closeKira()" class="text-xs font-bold text-slate-400 hover:text-slate-700">Tutup</button>
+      </div>
+      <h4 id="kiraTitle" class="font-extrabold text-lg text-violet-950 mb-1">Dzikir</h4>
+      <p id="kiraTargetText" class="text-xs text-slate-500 mb-4">Target 1000x</p>
+
+      <div id="kiraCount" class="text-5xl font-extrabold text-violet-700 mb-2">0</div>
+      <div class="w-full h-3 bg-violet-100 rounded-full overflow-hidden mb-5">
+        <div id="kiraBar" class="h-full bg-violet-600 rounded-full transition-all" style="width: 0%"></div>
+      </div>
+
+      <button onclick="stepKira(1)" class="w-full py-5 rounded-3xl bg-violet-600 hover:bg-violet-700 active:scale-[0.99] text-white text-xl font-extrabold shadow-lg shadow-violet-200 transition mb-3">
+        +1 Hitung
+      </button>
+      <div class="flex gap-2">
+        <button onclick="stepKira(10)" class="flex-1 py-2.5 rounded-xl bg-violet-50 text-violet-700 text-xs font-bold">+10</button>
+        <button onclick="stepKira(33)" class="flex-1 py-2.5 rounded-xl bg-violet-50 text-violet-700 text-xs font-bold">+33</button>
+        <button onclick="resetKira()" class="flex-1 py-2.5 rounded-xl bg-rose-50 text-rose-700 text-xs font-bold">Reset</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Confirm Modal -->
+  <div id="confirmModal" class="hidden fixed inset-0 bg-slate-900/40 z-50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl p-6 max-w-sm w-full shadow-xl">
+      <h4 id="modalTitle" class="font-extrabold text-lg text-violet-950 mb-1">Konfirmasi</h4>
+      <p id="modalText" class="text-sm text-slate-600 mb-5"></p>
+      <div class="flex justify-end gap-2">
+        <button onclick="closeModal()" class="px-4 py-2 rounded-xl bg-slate-100 text-slate-700 text-sm font-bold">Batal</button>
+        <button id="modalConfirmBtn" class="px-4 py-2 rounded-xl bg-violet-600 text-white text-sm font-bold">Ya, Lanjutkan</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'spiritual_planner_v3';
+
+    const READING_BANK = {
+      doa_tahajud: {
+        title: 'Doa Tahajud',
+        arab: 'اللَّهُمَّ لَكَ الْحَمْدُ أَنْتَ قَيِّمُ السَّمَاوَاتِ وَالْأَرْضِ وَمَنْ فِيهِنَّ',
+        latin: "Allâhumma lakal hamdu anta qayyimus-samâwâti wal ardhi wa man fîhinna.",
+        arti: 'Ya Allah, bagi-Mu segala puji, Engkaulah penegak langit dan bumi serta siapa saja yang ada di dalamnya.'
+      },
+      istighfar_panjang: {
+        title: 'Sayyidul Istighfar',
+        arab: 'اللَّهُمَّ أَنْتَ رَبِّي لَا إِلَهَ إِلَّا أَنْتَ، خَلَقْتَنِي وَأَنَا عَبْدُكَ',
+        latin: "Allâhumma anta rabbî lâ ilâha illâ anta, khalaqtanî wa anâ 'abduka.",
+        arti: 'Ya Allah, Engkaulah Tuhanku, tiada tuhan selain Engkau. Engkau menciptakanku dan aku adalah hamba-Mu.'
+      },
+      ya_ghani_mughni: {
+        title: 'Ya Ghani Ya Mughni',
+        arab: 'يَا غَنِيُّ يَا مُغْنِي',
+        latin: 'Yâ Ghaniyyu Yâ Mughnî.',
+        arti: 'Wahai Yang Maha Kaya lagi Maha Memberi Kecukupan.'
+      },
+      doa_duha: {
+        title: 'Doa Dhuha',
+        arab: 'اللَّهُمَّ إِنَّ الضُّحَاءَ ضُحَاؤُكَ وَالْبَهَاءَ بَهَاؤُكَ',
+        latin: "Allâhumma innadh-dhuhâ'a dhuhâ'uka wal bahâ'a bahâ'uka.",
+        arti: 'Ya Allah, sesungguhnya waktu dhuha adalah waktu dhuha-Mu, keagungan adalah keagungan-Mu.'
+      },
+      wudhu_solat: {
+        title: 'Panduan Wudhu & Solat (Ringkas)',
+        arab: 'نَوَيْتُ الْوُضُوءَ لِرَفْعِ الْحَدَثِ الْأَصْغَرِ فَرْضًا لِلَّهِ تَعَالَى',
+        latin: "Nawaitul wudhû'a li raf'il hadatsil ashghari fardhan lillâhi ta'âlâ.",
+        arti: 'Niat wudhu, membasuh wajah, kedua tangan hingga siku, mengusap kepala, membasuh kaki, lalu tertib dan berdoa.'
+      },
+      amalan_hajat: {
+        title: 'Amalan Hajat (Ringkas)',
+        arab: 'حَسْبُنَا اللَّهُ وَنِعْمَ الْوَكِيلُ',
+        latin: "Hasbunallâhu wa ni'mal wakîl.",
+        arti: 'Cukuplah Allah menjadi Penolong kami dan Allah adalah sebaik-baik Pelindung.'
+      },
+      asmaul_husna: {
+        title: 'Asmaul Husna (Pembuka)',
+        arab: 'اللَّهُ لَا إِلَهَ إِلَّا هُوَ لَهُ الْأَسْمَاءُ الْحُسْنَى',
+        latin: "Allâhu lâ ilâha illâ huwa lahul asmâ'ul husnâ.",
+        arti: 'Dialah Allah, tidak ada tuhan selain Dia, dan milik-Nya nama-nama yang terbaik.'
+      },
+      ratib_al_attas: {
+        title: 'Ratib Al-Attas (Pembuka)',
+        arab: 'الْفَاتِحَةُ إِلَى حَضْرَةِ النَّبِيِّ مُحَمَّدٍ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ',
+        latin: "Al-Fâtihah ilâ hadhratin-nabiyyi Muhammadin shallallâhu 'alaihi wa sallam.",
+        arti: 'Rangkaian dzikir, istighfar, dan doa pilihan.'
+      },
+      ratib_al_haddad: {
+        title: 'Ratib Al-Haddad (Pembuka)',
+        arab: 'بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ • الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ',
+        latin: "Bismillâhir-rahmânir-rahîm. Alhamdulillâhi rabbil 'âlamîn.",
+        arti: 'Rangkaian wirid harian untuk ketenangan hati.'
+      }
+    };
+
+    const DOA_DATA = [
+      {
+        title: 'Doa Kecukupan Rezeki yang Halal',
+        arab: 'اللَّهُمَّ اكْفِنِي بِحَلَالِكَ عَنْ حَرَامِكَ، وَأَغْنِنِي بِفَضْلِكَ عَمَّنْ سِوَاكَ',
+        latin: "Allâhumma ikfinî bihalâlika 'an harâmika, wa aghninî bifadhlika 'amman siwâka.",
+        arti: 'Ya Allah, cukupkanlah aku dengan rezeki-Mu yang halal sehingga aku terhindar dari yang haram.'
+      },
+      {
+        title: 'Doa Berlindung dari Gelisah & Utang',
+        arab: 'اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْهَمِّ وَالْحَزَنِ، وَأَعُوذُ بِكَ مِنَ الْعَجْزِ وَالْكَسَلِ',
+        latin: "Allâhumma innî a'ûdzu bika minal hammi wal hazani, wa a'ûdzu bika minal 'ajzi wal kasali.",
+        arti: 'Ya Allah, aku berlindung kepada-Mu dari rasa sedih, gelisah, lemah, dan malas.'
+      },
+      {
+        title: 'Doa Kemudahan Urusan',
+        arab: 'اللَّهُمَّ لَا سَهْلَ إِلَّا مَا جَعَلْتَهُ سَهْلًا',
+        latin: "Allâhumma lâ sahla illâ mâ ja'altahu sahlâ.",
+        arti: 'Ya Allah, tidak ada kemudahan kecuali yang Engkau buat mudah.'
+      },
+      {
+        title: 'Doa Ilmu, Rezeki & Amal Baik',
+        arab: 'اللَّهُمَّ إِنِّي أَسْأَلُكَ عِلْمًا نَافِعًا وَرِزْقًا طَيِّبًا وَعَمَلًا مُتَقَبَّلًا',
+        latin: "Allâhumma innî as'aluka 'ilman nâfi'an, wa rizqan thayyiban, wa 'amalan mutaqabbalan.",
+        arti: 'Ya Allah, aku memohon ilmu yang bermanfaat, rezeki yang baik, dan amal yang diterima.'
+      },
+      {
+        title: 'Doa Memohon Ampunan & Rahmat',
+        arab: 'رَبَّنَا اغْفِرْ لَنَا ذُنُوبَنَا وَإِسْرَافَنَا فِي أَمْرِنَا',
+        latin: "Rabbanaghfir lanâ dzunûbanâ wa isrâfanâ fî amrinâ.",
+        arti: 'Ya Tuhan kami, ampunilah dosa-dosa kami dan tindakan kami yang berlebihan dalam urusan kami.'
+      },
+      {
+        title: 'Doa Kebaikan Dunia & Akhirat',
+        arab: 'رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ',
+        latin: "Rabbanâ âtinâ fid-dunyâ hasanatan wa fil âkhirati hasanatan wa qinâ 'adzâban-nâr.",
+        arti: 'Ya Tuhan kami, berilah kami kebaikan di dunia dan kebaikan di akhirat, serta lindungilah kami dari azab neraka.'
+      },
+      {
+        title: 'Doa Keteguhan Hati',
+        arab: 'يَا مُقَلِّبَ الْقُلُوبِ ثَبِّتْ قَلْبِي عَلَى دِينِكَ',
+        latin: "Yâ muqallibal qulûbi tsabbit qalbî 'alâ dînika.",
+        arti: 'Wahai Dzat yang membolak-balikkan hati, tetapkanlah hatiku pada agama-Mu.'
+      },
+      {
+        title: 'Doa Sebelum Tidur',
+        arab: 'بِاسْمِكَ اللَّهُمَّ أَمُوتُ وَأَحْيَا',
+        latin: "Bismika Allâhumma amûtu wa ahyâ.",
+        arti: 'Dengan menyebut nama-Mu ya Allah, aku mati dan aku hidup.'
+      }
+    ];
+
+    const IBADAH_SCHEMA = [
+      {
+        title: 'Shalat Wajib',
+        icon: '🕌',
+        type: 'wajib',
+        items: [
+          { id: 'subuh', label: 'Subuh', desc: '2 rakaat' },
+          { id: 'dzuhur', label: 'Dzuhur', desc: '4 rakaat' },
+          { id: 'ashar', label: 'Ashar', desc: '4 rakaat' },
+          { id: 'maghrib', label: 'Maghrib', desc: '3 rakaat' },
+          { id: 'isya', label: 'Isya', desc: '4 rakaat' }
+        ]
+      },
+      {
+        title: 'Tahajud • Sepertiga Malam',
+        icon: '🌙',
+        type: 'sunnah',
+        items: [
+          { id: 'tahajud_taubat', label: 'Solat Tahajud + Taubat', desc: 'Min. 2 rakaat', bacaKey: 'doa_tahajud' },
+          { id: 'doa_tahajud', label: 'Doa Tahajud', desc: 'Setelah shalat malam', bacaKey: 'doa_tahajud', allowUdzur: true },
+          { id: 'istighfar_1000', label: 'Istighfar', desc: 'Target 1000x', kiraKey: 'istighfar_1000', target: 1000, allowUdzur: true },
+          { id: 'istighfar_panjang', label: 'Sayyidul Istighfar', desc: 'Lengkap • Fadhilat', bacaKey: 'istighfar_panjang', allowUdzur: true },
+          { id: 'ya_ghani_1000', label: 'Ya Ghani Ya Mughni', desc: 'Target 1000x', kiraKey: 'ya_ghani_1000', target: 1000, bacaKey: 'ya_ghani_mughni', allowUdzur: true }
+        ]
+      },
+      {
+        title: 'Subuh & Pagi',
+        icon: '🌤️',
+        type: 'sunnah',
+        items: [
+          { id: 'qobliyah_subuh', label: 'Solat Sunat Sebelum Subuh', desc: '2 rakaat' },
+          { id: 'dzikir_pagi', label: 'Dzikir Pagi', desc: 'Setelah Subuh', allowUdzur: true },
+          { id: 'duha', label: 'Solat Duha', desc: 'Min. 2 rakaat', bacaKey: 'doa_duha' },
+          { id: 'sedekah', label: 'Sedekah Harian', desc: 'Walau sedikit', allowUdzur: true }
+        ]
+      },
+      {
+        title: 'Sore & Malam',
+        icon: '✨',
+        type: 'sunnah',
+        items: [
+          { id: 'dzikir_petang', label: 'Dzikir Petang', desc: 'Setelah Ashar', allowUdzur: true },
+          { id: 'sholawat_100', label: 'Sholawat', desc: 'Target 100x', kiraKey: 'sholawat_100', target: 100, allowUdzur: true },
+          { id: 'witir', label: 'Solat Witir', desc: 'Penutup malam' }
+        ]
+      }
+    ];
+
+    const LIBRARY_CARDS = [
+      { title: 'Baca Al-Qur\'an 114 Surah', sub: 'Buka tab Qur\'an & ayat terjemahan', action: "switchTab('quran')", tone: 'from-violet-100 to-fuchsia-50' },
+      { title: 'Panduan Wudhu & Solat', sub: 'Fardu, sunat, niat & bersuci', action: "openBaca('wudhu_solat')", tone: 'from-amber-50 to-rose-50' },
+      { title: 'Amalan Hajat', sub: 'Ikhtiar & doa khusus', action: "openBaca('amalan_hajat')", tone: 'from-emerald-50 to-amber-50' },
+      { title: 'Asmaul Husna', sub: '99 nama & rujukan bacaan', action: "openBaca('asmaul_husna')", tone: 'from-fuchsia-50 to-violet-50' },
+      { title: 'Ratib Al-Attas', sub: 'Wirid & dzikir pilihan', action: "openBaca('ratib_al_attas')", tone: 'from-white to-violet-50' },
+      { title: 'Ratib Al-Haddad', sub: 'Dzikir harian penenang hati', action: "openBaca('ratib_al_haddad')", tone: 'from-white to-amber-50' }
+    ];
+
+    const PANDUAN_DATA = [
+      { title: 'Shalat Tahajud', body: 'Dikerjakan malam hari setelah bangun tidur (paling utama sepertiga malam terakhir). Minimal 2 rakaat, ditutup dengan Witir.' },
+      { title: 'Shalat Duha', body: 'Dikerjakan sejak matahari naik setinggi tombak hingga menjelang Dzuhur. Minimal 2 rakaat.' },
+      { title: 'Mode Udzur (U)', body: 'Saat berhalangan shalat, aktifkan toggle Udzur (U). Fokus ke dzikir, counter 1000x, sedekah, dan doa.' }
+    ];
+
+    function getStore() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        return raw ? JSON.parse(raw) : { profileName: 'Sahabat Ibadah', days: {}, syukur: [], quran: [], juz: [], counters: {} };
+      } catch (e) {
+        return { profileName: 'Sahabat Ibadah', days: {}, syukur: [], quran: [], juz: [], counters: {} };
+      }
+    }
+
+    function saveStore(data) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+    }
+
+    function syncProfileUI() {
+      const store = getStore();
+      const name = (store.profileName || 'Sahabat Ibadah').trim();
+      document.getElementById('sidebarUser').textContent = name;
+      document.getElementById('mobileUser').textContent = name;
+      document.getElementById('greetingTitle').textContent = `Siap beribadah hari ini, ${name}?`;
+      const inp = document.getElementById('profileNameInput');
+      if (inp) inp.value = name;
+    }
+
+    window.saveProfileName = function() {
+      const val = document.getElementById('profileNameInput').value.trim();
+      const store = getStore();
+      store.profileName = val || 'Sahabat Ibadah';
+      saveStore(store);
+      syncProfileUI();
+      showBackupMsg('Nama profil tersimpan di perangkat ini.');
+    };
+
+    function todayISO() {
+      return new Date().toISOString().split('T')[0];
+    }
+
+    function currentDay() {
+      return document.getElementById('datePicker').value || todayISO();
+    }
+
+    window.switchTab = function(tabName) {
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+      const target = document.getElementById('tab-' + tabName);
+      if (target) target.classList.remove('hidden');
+
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.tab === tabName);
+      });
+
+      if (tabName === 'library') renderLibrary();
+      if (tabName === 'quran') { renderJuz(); renderQuran(); initSurahList(); }
+      if (tabName === 'doa') renderDoa();
+      if (tabName === 'rekap') { syncProfileUI(); renderRekap(); }
+      if (tabName === 'syukur') renderSyukur();
+    };
+
+    let surahCache = [];
+    async function initSurahList() {
+      if (surahCache.length) return;
+      const sel = document.getElementById('surahSelect');
+      try {
+        const res = await fetch('https://equran.id/api/v2/surat');
+        const json = await res.json();
+        surahCache = json.data || [];
+        populateSurahSelect(surahCache);
+        if (surahCache.length) loadSurah(1);
+      } catch (e) {
+        sel.innerHTML = '<option value="">Gagal memuat daftar surah (cek internet)</option>';
+      }
+    }
+
+    function populateSurahSelect(list) {
+      const sel = document.getElementById('surahSelect');
+      sel.innerHTML = list.map(s => `<option value="${s.nomor}">${s.nomor}. ${s.namaLatin} (${s.arti})</option>`).join('');
+    }
+
+    window.filterSurahList = function() {
+      const q = (document.getElementById('surahSearch').value || '').toLowerCase().trim();
+      const filtered = surahCache.filter(s =>
+        s.namaLatin.toLowerCase().includes(q) || s.arti.toLowerCase().includes(q) || String(s.nomor) === q
+      );
+      populateSurahSelect(filtered.length ? filtered : surahCache);
+    };
+
+    window.loadSurah = async function(nomor) {
+      if (!nomor) return;
+      const reader = document.getElementById('surahReader');
+      reader.innerHTML = '<p class="text-sm text-slate-500">Memuat ayat...</p>';
+      try {
+        const res = await fetch(`https://equran.id/api/v2/surat/${nomor}`);
+        const json = await res.json();
+        const data = json.data;
+        const ayatHtml = (data.ayat || []).map(a => `
+          <div class="p-3.5 rounded-2xl bg-white border border-violet-100 space-y-1.5">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-extrabold px-2.5 py-0.5 rounded-lg bg-violet-100 text-violet-700">Ayat ${a.nomorAyat}</span>
+            </div>
+            <p class="font-arab text-right text-2xl text-slate-900">${a.teksArab}</p>
+            <p class="text-xs text-slate-600">${a.teksIndonesia}</p>
+          </div>
+        `).join('');
+        reader.innerHTML = `
+          <div class="flex items-center justify-between pb-2 border-b border-violet-200">
+            <div>
+              <h4 class="font-extrabold text-violet-950">${data.nomor}. ${data.namaLatin}</h4>
+              <p class="text-xs text-slate-500">${data.arti} • ${data.jumlahAyat} ayat</p>
+            </div>
+            <span class="font-arab text-2xl text-violet-700">${data.nama}</span>
+          </div>
+          ${ayatHtml}
+        `;
+      } catch (e) {
+        reader.innerHTML = '<p class="text-sm text-rose-600">Tidak bisa memuat ayat saat ini. Coba periksa koneksi internet.</p>';
+      }
+    };
+
+    window.loadDayData = function() {
+      const store = getStore();
+      const date = currentDay();
+      const dayData = store.days[date] || { checks: {}, udzur: false };
+      document.getElementById('udzurToggle').checked = !!dayData.udzur;
+      document.getElementById('udzurNote').classList.toggle('hidden', !dayData.udzur);
+      updateStats(dayData);
+    };
+
+    window.toggleUdzur = function() {
+      const store = getStore();
+      const date = currentDay();
+      if (!store.days[date]) store.days[date] = { checks: {}, udzur: false };
+      store.days[date].udzur = document.getElementById('udzurToggle').checked;
+      saveStore(store);
+      loadDayData();
+    };
+
+    window.toggleCheck = function(id) {
+      const store = getStore();
+      const date = currentDay();
+      if (!store.days[date]) store.days[date] = { checks: {}, udzur: false };
+      store.days[date].checks[id] = !store.days[date].checks[id];
+      saveStore(store);
+      updateStats(store.days[date]);
+    };
+
+    function renderIbadahGroups(dayData) {
+      const store = getStore();
+      const container = document.getElementById('ibadahGroups');
+      container.innerHTML = IBADAH_SCHEMA.map(group => {
+        const itemsHtml = group.items.map(item => {
+          const disabled = dayData.udzur && !item.allowUdzur;
+          const checked = !!dayData.checks[item.id];
+          const countVal = item.kiraKey ? ((store.counters?.[currentDay()]?.[item.kiraKey]) || 0) : null;
+          return `
+            <div class="flex items-center justify-between gap-2 p-3 rounded-2xl border ${disabled ? 'bg-slate-50 border-slate-100 opacity-50' : 'bg-white border-violet-100'} transition">
+              <label class="flex items-center gap-3 flex-1 min-w-0 ${disabled ? '' : 'cursor-pointer'}">
+                <span class="check-pill shrink-0">
+                  <input type="checkbox" ${checked ? 'checked' : ''} ${disabled ? 'disabled' : ''} onchange="toggleCheck('${item.id}')" class="hidden" />
+                  <span class="w-7 h-7 rounded-full border-2 border-violet-200 flex items-center justify-center text-xs font-bold transition">${checked ? '✓' : ''}</span>
+                </span>
+                <div class="min-w-0">
+                  <div class="text-sm font-bold text-slate-800 truncate">${item.label}</div>
+                  <div class="text-xs text-slate-500">${item.desc}${countVal !== null ? ` • <span class="text-violet-600 font-bold">${countVal}/${item.target}</span>` : ''}</div>
+                </div>
+              </label>
+              <div class="flex items-center gap-1.5 shrink-0">
+                ${item.bacaKey ? `<button onclick="openBaca('${item.bacaKey}')" class="px-2.5 py-1.5 rounded-xl bg-violet-50 text-violet-700 text-xs font-bold hover:bg-violet-100">Baca</button>` : ''}
+                ${item.kiraKey ? `<button onclick="openKira('${item.kiraKey}', '${item.label.replace(/'/g, "\\'")}', ${item.target})" class="px-2.5 py-1.5 rounded-xl bg-amber-50 text-amber-700 text-xs font-bold hover:bg-amber-100">Kira</button>` : ''}
+              </div>
+            </div>
+          `;
+        }).join('');
+        return `
+          <div class="glass-card rounded-3xl p-4 md:p-5">
+            <h3 class="font-extrabold text-sm text-violet-950 mb-3 flex items-center gap-2"><span>${group.icon}</span><span>${group.title}</span></h3>
+            <div class="space-y-2">${itemsHtml}</div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function updateStats(dayData) {
+      const wajibIds = IBADAH_SCHEMA.find(g => g.type === 'wajib').items.map(i => i.id);
+      const sunnahItems = IBADAH_SCHEMA.filter(g => g.type === 'sunnah').flatMap(g => g.items);
+
+      const wajibDone = wajibIds.filter(id => dayData.checks[id]).length;
+      const eligibleSunnah = dayData.udzur ? sunnahItems.filter(i => i.allowUdzur) : sunnahItems;
+      const sunnahDone = eligibleSunnah.filter(i => dayData.checks[i.id]).length;
+
+      const totalEligible = (dayData.udzur ? 0 : wajibIds.length) + eligibleSunnah.length;
+      const totalDone = (dayData.udzur ? 0 : wajibDone) + sunnahDone;
+      const pct = totalEligible > 0 ? Math.round((totalDone / totalEligible) * 100) : 0;
+
+      document.getElementById('statWajib').textContent = dayData.udzur ? 'U' : `${wajibDone}/${wajibIds.length}`;
+      document.getElementById('statSunnah').textContent = `${sunnahDone}/${eligibleSunnah.length}`;
+      document.getElementById('statPercent').textContent = `${pct}%`;
+      document.getElementById('progressBar').style.width = `${pct}%`;
+      document.getElementById('progressLabel').textContent = `${totalDone} dari ${totalEligible} amalan selesai`;
+
+      renderIbadahGroups(dayData);
+    }
+
+    window.openBaca = function(key) {
+      const item = READING_BANK[key];
+      if (!item) return;
+      document.getElementById('bacaTitle').textContent = item.title;
+      document.getElementById('bacaArab').textContent = item.arab;
+      document.getElementById('bacaLatin').textContent = item.latin;
+      document.getElementById('bacaArti').textContent = 'Artinya: "' + item.arti + '"';
+      document.getElementById('bacaModal').classList.remove('hidden');
+    };
+
+    window.closeBaca = function() {
+      document.getElementById('bacaModal').classList.add('hidden');
+    };
+
+    let activeKira = null;
+    window.openKira = function(key, title, target) {
+      activeKira = { key, title, target };
+      document.getElementById('kiraTitle').textContent = title;
+      document.getElementById('kiraTargetText').textContent = `Target ${target}x (${currentDay()})`;
+      refreshKiraUI();
+      document.getElementById('kiraModal').classList.remove('hidden');
+    };
+
+    window.closeKira = function() {
+      document.getElementById('kiraModal').classList.add('hidden');
+      activeKira = null;
+      loadDayData();
+    };
+
+    window.stepKira = function(delta) {
+      if (!activeKira) return;
+      const store = getStore();
+      const day = currentDay();
+      store.counters = store.counters || {};
+      store.counters[day] = store.counters[day] || {};
+      store.counters[day][activeKira.key] = (store.counters[day][activeKira.key] || 0) + delta;
+      saveStore(store);
+      refreshKiraUI();
+    };
+
+    window.resetKira = function() {
+      if (!activeKira) return;
+      const store = getStore();
+      const day = currentDay();
+      if (store.counters?.[day]) store.counters[day][activeKira.key] = 0;
+      saveStore(store);
+      refreshKiraUI();
+    };
+
+    function refreshKiraUI() {
+      if (!activeKira) return;
+      const store = getStore();
+      const val = store.counters?.[currentDay()]?.[activeKira.key] || 0;
+      const pct = Math.min(100, Math.round((val / activeKira.target) * 100));
+      document.getElementById('kiraCount').textContent = val;
+      document.getElementById('kiraBar').style.width = `${pct}%`;
+    }
+
+    function renderLibrary() {
+      document.getElementById('libraryGrid').innerHTML = LIBRARY_CARDS.map(c => `
+        <button onclick="${c.action}" class="text-left p-4 rounded-2xl bg-gradient-to-br ${c.tone} border border-violet-100 hover:border-violet-300 transition">
+          <div class="text-sm font-extrabold text-violet-950">${c.title}</div>
+          <div class="text-xs text-slate-600 mt-1">${c.sub}</div>
+        </button>
+      `).join('');
+    }
+
+    function renderJuz() {
+      const store = getStore();
+      const juzSet = new Set(store.juz || []);
+      document.getElementById('juzBadge').textContent = `${juzSet.size}/30 Juz`;
+      document.getElementById('juzGrid').innerHTML = Array.from({ length: 30 }, (_, i) => i + 1).map(n => {
+        const done = juzSet.has(n);
+        return `<button onclick="toggleJuz(${n})" class="py-2 rounded-xl text-xs font-extrabold border transition ${done ? 'bg-violet-600 text-white border-violet-600' : 'bg-white text-slate-700 border-violet-200 hover:border-violet-400'}">${n}</button>`;
+      }).join('');
+    }
+
+    window.toggleJuz = function(n) {
+      const store = getStore();
+      const set = new Set(store.juz || []);
+      if (set.has(n)) set.delete(n); else set.add(n);
+      store.juz = Array.from(set).sort((a, b) => a - b);
+      saveStore(store);
+      renderJuz();
+    };
+
+    function renderRekap() {
+      const store = getStore();
+      const rows = [];
+      for (let i = 0; i < 7; i++) {
+        const d = new Date();
+        d.setDate(d.getDate() - i);
+        const iso = d.toISOString().split('T')[0];
+        const day = store.days[iso] || { checks: {}, udzur: false };
+        const count = Object.values(day.checks || {}).filter(Boolean).length;
+        rows.push(`
+          <div class="flex items-center justify-between p-3.5 rounded-2xl bg-white border border-violet-100">
+            <div>
+              <div class="text-sm font-bold text-slate-800">${iso}</div>
+              <div class="text-xs text-slate-500">${day.udzur ? 'Mode Udzur (U)' : 'Target Normal'}</div>
+            </div>
+            <div class="px-3 py-1 rounded-xl ${count > 0 ? 'bg-violet-100 text-violet-700' : 'bg-slate-100 text-slate-500'} text-xs font-extrabold">
+              ${count} amalan
+            </div>
+          </div>
+        `);
+      }
+      document.getElementById('rekapList').innerHTML = rows.join('');
+    }
+
+    function renderPanduan() {
+      document.getElementById('panduanList').innerHTML = PANDUAN_DATA.map(p => `
+        <div class="p-4 rounded-2xl bg-white border border-violet-100">
+          <h4 class="font-bold text-violet-950 text-sm mb-1">${p.title}</h4>
+          <p class="text-sm text-slate-600 leading-relaxed">${p.body}</p>
+        </div>
+      `).join('');
+    }
+
+    function renderDoa() {
+      const q = (document.getElementById('doaSearch')?.value || '').toLowerCase().trim();
+      const filtered = DOA_DATA.filter(d => !q || d.title.toLowerCase().includes(q) || d.arti.toLowerCase().includes(q));
+      document.getElementById('doaList').innerHTML = filtered.map(d => {
+        const realIdx = DOA_DATA.indexOf(d);
+        return `
+          <div class="p-4 rounded-2xl bg-white border border-violet-100 space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <h4 class="font-bold text-violet-950 text-sm">${d.title}</h4>
+              <button onclick="copyDoa(${realIdx})" class="text-xs font-bold px-2.5 py-1 rounded-lg bg-violet-50 text-violet-700 hover:bg-violet-100">Salin</button>
+            </div>
+            <p class="font-arab text-right text-xl text-slate-900">${d.arab}</p>
+            <p class="text-xs font-semibold text-violet-700 italic">${d.latin}</p>
+            <p class="text-xs text-slate-600">Artinya: "${d.arti}"</p>
+          </div>
+        `;
+      }).join('');
+    }
+
+    window.copyDoa = function(idx) {
+      const d = DOA_DATA[idx];
+      navigator.clipboard.writeText(`${d.title}\n${d.arab}\n${d.latin}\nArtinya: "${d.arti}"`).then(() => showBackupMsg('Doa disalin ke clipboard!'));
+    };
+
+    window.addSyukur = function() {
+      const input = document.getElementById('syukurInput');
+      const val = input.value.trim();
+      if (!val) return;
+      const store = getStore();
+      store.syukur.unshift({ date: todayISO(), text: val });
+      saveStore(store);
+      input.value = '';
+      renderSyukur();
+    };
+
+    window.deleteSyukur = function(idx) {
+      const store = getStore();
+      store.syukur.splice(idx, 1);
+      saveStore(store);
+      renderSyukur();
+    };
+
+    function renderSyukur() {
+      const store = getStore();
+      const el = document.getElementById('syukurList');
+      if (!store.syukur.length) {
+        el.innerHTML = '<p class="text-sm text-slate-400">Belum ada catatan syukur.</p>';
+        return;
+      }
+      el.innerHTML = store.syukur.map((s, i) => `
+        <div class="p-3.5 rounded-2xl bg-white border border-violet-100 flex items-start justify-between gap-3">
+          <div>
+            <div class="text-[11px] font-semibold text-violet-500">${s.date}</div>
+            <div class="text-sm text-slate-700">${s.text}</div>
+          </div>
+          <button onclick="deleteSyukur(${i})" class="text-xs text-rose-500 font-bold">Hapus</button>
+        </div>
+      `).join('');
+    }
+
+    window.addQuranLog = function() {
+      const surah = document.getElementById('quranSurah').value.trim();
+      const ayat = document.getElementById('quranAyat').value.trim();
+      if (!surah) return;
+      const store = getStore();
+      store.quran.unshift({ date: todayISO(), surah, ayat: ayat || '-' });
+      saveStore(store);
+      document.getElementById('quranSurah').value = '';
+      document.getElementById('quranAyat').value = '';
+      renderQuran();
+    };
+
+    window.deleteQuran = function(idx) {
+      const store = getStore();
+      store.quran.splice(idx, 1);
+      saveStore(store);
+      renderQuran();
+    };
+
+    function renderQuran() {
+      const store = getStore();
+      const el = document.getElementById('quranList');
+      if (!store.quran.length) {
+        el.innerHTML = '<p class="text-sm text-slate-400">Belum ada catatan tilawah.</p>';
+        return;
+      }
+      el.innerHTML = store.quran.map((q, i) => `
+        <div class="p-3.5 rounded-2xl bg-white border border-violet-100 flex items-center justify-between gap-3">
+          <div>
+            <div class="text-sm font-bold text-slate-800">${q.surah} • <span class="text-violet-600">${q.ayat}</span></div>
+            <div class="text-[11px] text-slate-500">${q.date}</div>
+          </div>
+          <button onclick="deleteQuran(${i})" class="text-xs text-rose-500 font-bold">Hapus</button>
+        </div>
+      `).join('');
+    }
+
+    function showBackupMsg(msg) {
+      const el = document.getElementById('backupMsg');
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      setTimeout(() => el.classList.add('hidden'), 3000);
+    }
+
+    window.exportBackup = function() {
+      const data = JSON.stringify(getStore(), null, 2);
+      const blob = new Blob([data], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `backup-spiritual-planner-${todayISO()}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showBackupMsg('Backup berhasil diunduh!');
+    };
+
+    let pendingImportData = null;
+    window.importBackup = function(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          if (!parsed || typeof parsed !== 'object') throw new Error('Invalid');
+          pendingImportData = parsed;
+          openModal('Restore Backup?', 'Data saat ini akan diganti dengan isi file backup. Lanjutkan?', () => {
+            saveStore(pendingImportData);
+            pendingImportData = null;
+            syncProfileUI();
+            loadDayData();
+            renderLibrary();
+            renderJuz();
+            renderRekap();
+            renderSyukur();
+            renderQuran();
+            showBackupMsg('Data berhasil dipulihkan!');
+          });
+        } catch (err) {
+          showBackupMsg('File JSON tidak valid.');
+        }
+      };
+      reader.readAsText(file);
+      event.target.value = '';
+    };
+
+    window.confirmReset = function() {
+      openModal('Reset Semua Data?', 'Semua profil, checklist, counter, syukur, Qur\'an, dan 30 juz akan dihapus.', () => {
+        localStorage.removeItem(STORAGE_KEY);
+        syncProfileUI();
+        loadDayData();
+        renderLibrary();
+        renderJuz();
+        renderRekap();
+        renderSyukur();
+        renderQuran();
+        showBackupMsg('Semua data telah direset.');
+      });
+    };
+
+    let modalCallback = null;
+    function openModal(title, text, onConfirm) {
+      document.getElementById('modalTitle').textContent = title;
+      document.getElementById('modalText').textContent = text;
+      modalCallback = onConfirm;
+      document.getElementById('confirmModal').classList.remove('hidden');
+    }
+
+    window.closeModal = function() {
+      document.getElementById('confirmModal').classList.add('hidden');
+      modalCallback = null;
+    };
+
+    document.getElementById('modalConfirmBtn').addEventListener('click', () => {
+      if (modalCallback) modalCallback();
+      closeModal();
+    });
+
+    document.getElementById('datePicker').value = todayISO();
+    syncProfileUI();
+    renderPanduan();
+    renderDoa();
+    loadDayData();
+  </script>
+</body>
+</html>
